@@ -12,6 +12,13 @@
             </span>
         </div>
 
+        @if($todo->image)
+            <div class="mb-6">
+                <h3 class="text-gray-600 font-semibold mb-2">รูปภาพ:</h3>
+                <img src="{{ asset('storage/' . $todo->image) }}" alt="{{ $todo->title }}" class="w-full h-auto object-cover rounded-lg shadow-md">
+            </div>
+        @endif
+
         <div class="mb-6">
             <h3 class="text-gray-600 font-semibold mb-2">หัวข้อ:</h3>
             <p class="text-xl text-gray-800 {{ $todo->completed ? 'line-through' : '' }}">

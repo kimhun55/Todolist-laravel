@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Todo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class TodoController extends Controller
 {
@@ -32,7 +33,13 @@ class TodoController extends Controller
         $validated = $request->validate([
             'title' => 'required|max:255',
             'description' => 'nullable',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
+
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('images', 'public');
+            $validated['image'] = $imagePath;
+        }
 
         Todo::create($validated);
 
@@ -65,7 +72,17 @@ class TodoController extends Controller
             'title' => 'required|max:255',
             'description' => 'nullable',
             'completed' => 'boolean',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
+
+        if ($request->hasFile('image')) {
+            // Delete old image if it exists
+            if ($todo->image) {
+                Storage::disk('public')->delete($todo->image);
+            }
+            $imagePath = $request->file('image')->store('images', 'public');
+            $validated['image'] = $imagePath;
+        }
 
         $todo->update($validated);
 
@@ -78,6 +95,10 @@ class TodoController extends Controller
      */
     public function destroy(Todo $todo)
     {
+        if ($todo->image) {
+            Storage::disk('public')->delete($todo->image);
+        }
+        
         $todo->delete();
 
         return redirect()->route('todos.index')

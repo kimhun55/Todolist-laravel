@@ -7,7 +7,7 @@
     <div class="bg-white rounded-lg shadow-lg p-8">
         <h2 class="text-2xl font-bold text-gray-800 mb-6">➕ เพิ่ม Todo ใหม่</h2>
 
-        <form action="{{ route('todos.store') }}" method="POST">
+        <form action="{{ route('todos.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <div class="mb-6">
@@ -36,6 +36,19 @@
                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 @error('description') border-red-500 @enderror"
                           placeholder="ใส่รายละเอียดเพิ่มเติม...">{{ old('description') }}</textarea>
                 @error('description')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="mb-6">
+                <label for="image" class="block text-gray-700 font-semibold mb-2">
+                    รูปภาพ
+                </label>
+                <input type="file" 
+                       id="image" 
+                       name="image"
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 @error('image') border-red-500 @enderror">
+                @error('image')
                     <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                 @enderror
             </div>

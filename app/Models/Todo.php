@@ -10,6 +10,7 @@ class Todo extends Model
         'title',
         'description',
         'completed',
+        'image',
     ];
 
     protected $casts = [

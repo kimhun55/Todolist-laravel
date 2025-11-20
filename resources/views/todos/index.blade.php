@@ -38,17 +38,24 @@
                                 </form>
                                 
                                 <div class="flex-1">
-                                    <h3 class="text-xl font-semibold {{ $todo->completed ? 'line-through text-gray-400' : 'text-gray-800' }}">
-                                        {{ $todo->title }}
-                                    </h3>
-                                    @if($todo->description)
-                                        <p class="text-gray-600 mt-1 {{ $todo->completed ? 'line-through' : '' }}">
-                                            {{ $todo->description }}
-                                        </p>
-                                    @endif
-                                    <p class="text-sm text-gray-400 mt-2">
-                                        สร้างเมื่อ: {{ $todo->created_at->format('d/m/Y H:i') }}
-                                    </p>
+                                    <div class="flex items-center gap-4">
+                                        @if($todo->image)
+                                            <img src="{{ asset('storage/' . $todo->image) }}" alt="{{ $todo->title }}" class="w-16 h-16 object-cover rounded">
+                                        @endif
+                                        <div class="flex-1">
+                                            <h3 class="text-xl font-semibold {{ $todo->completed ? 'line-through text-gray-400' : 'text-gray-800' }}">
+                                                {{ $todo->title }}
+                                            </h3>
+                                            @if($todo->description)
+                                                <p class="text-gray-600 mt-1 {{ $todo->completed ? 'line-through' : '' }}">
+                                                    {{ $todo->description }}
+                                                </p>
+                                            @endif
+                                            <p class="text-sm text-gray-400 mt-2">
+                                                สร้างเมื่อ: {{ $todo->created_at->format('d/m/Y H:i') }}
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
